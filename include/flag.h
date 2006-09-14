@@ -210,6 +210,9 @@ struct instance_flags {
 #ifdef MSDOS
 	boolean hasvga;		/* has a vga adapter */
 	boolean usevga;		/* use the vga adapter */
+#ifdef ALLEG_FX
+	boolean usealleg;	/* use allegro */
+#endif
 	boolean grmode;		/* currently in graphics mode */
 #endif
 #ifdef LAN_FEATURES

@@ -169,6 +169,9 @@ STATIC_OVL void
 bot1()
 {
 	char newbot1[MAXCO];
+#ifdef ALLEG_FX
+        char newbot1a[MAXCO];
+#endif
 	register char *nb;
 	register int i,j;
 
@@ -192,11 +195,16 @@ bot1()
 	} else
 		Sprintf(nb = eos(nb), rank());
 
+#ifdef ALLEG_FX
+        Sprintf(newbot1a, "");
+        nb = newbot1a;
+#else
 	Sprintf(nb = eos(nb),"  ");
 	i = mrank_sz + 15;
 	j = (nb + 2) - newbot1; /* aka strlen(newbot1) but less computation */
 	if((i - j) > 0)
 		Sprintf(nb = eos(nb),"%*s", i-j, " ");	/* pad with spaces */
+#endif
 	if (ACURR(A_STR) > 18) {
 		if (ACURR(A_STR) > STR18(100))
 		    Sprintf(nb = eos(nb),"St:%2d ",ACURR(A_STR)-100);
@@ -216,7 +224,11 @@ bot1()
 	    Sprintf(nb = eos(nb), " S:%ld", botl_score());
 #endif
 	curs(WIN_STATUS, 1, 0);
+#ifdef ALLEG_FX
+        alleg_stats(newbot1, newbot1a, 0);
+#else
 	putstr(WIN_STATUS, 0, newbot1);
+#endif
 }
 
 /* provide the name of the current level for display by various ports */
@@ -293,7 +305,11 @@ bot2()
 	if(cap > UNENCUMBERED)
 		Sprintf(nb = eos(nb), " %s", enc_stat[cap]);
 	curs(WIN_STATUS, 1, 1);
+#ifdef ALLEG_FX
+    alleg_stats(newbot2, "", 1);
+#else    
 	putstr(WIN_STATUS, 0, newbot2);
+#endif
 }
 
 void

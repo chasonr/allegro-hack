@@ -480,6 +480,20 @@ void
 gr_init(){
 	if (iflags.usevga)	{
 # ifdef SCREEN_VGA
+# ifdef ALLEG_FX
+    if (!iflags.grmode) {
+	   fputs("Starting up allegrohack ... (press any key)", stdout);
+       getch();   /* Clive - without this, it seg faults within
+                     mhitu.c --> passiveum --> on return
+                     (changes to source change seg fault location)
+                     this sucks :(
+                     possible causes :
+                     - getch() needs calling before "name entry" (why ????)
+                     - a vga_Init() stack issue
+                     - a dgjpp fault (?) */
+	   fputs("\n", stdout);
+    }
+# endif
 		vga_Init();
 # endif
 # ifdef SCREEN_VESA

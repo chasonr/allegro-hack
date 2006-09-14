@@ -798,6 +798,9 @@ boolean atme;
 	chance = percent_success(spell);
 	if (confused || (rnd(100) > chance)) {
 		You("fail to cast the spell correctly.");
+#ifdef ALLEG_FX
+                fail_aura(u.ux,u.uy);
+#endif
 		u.uen -= energy / 2;
 		flags.botl = 1;
 		return(1);
@@ -817,6 +820,9 @@ boolean atme;
 	skill = spell_skilltype(pseudo->otyp);
 	role_skill = P_SKILL(skill);
 
+#ifdef ALLEG_FX
+        spell_aura(u.ux, u.uy, skill);
+#endif
 	switch(pseudo->otyp)  {
 	/*
 	 * At first spells act as expected.  As the hero increases in skill

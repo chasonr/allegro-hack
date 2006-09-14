@@ -39,6 +39,7 @@ SSHR = ../sys/share
 UTIL = ../util
 WIN  = ../win/tty
 WSHR = ../win/share
+WALG = ../win/alleg
 
 #
 #  Executables.
@@ -105,6 +106,7 @@ LS = ls -1		# ls.exe from djgpp distribution
 # SUPPRESS_GRAPHICS = Y
 SUPPRESS_GRAPHICS = 
 
+ALLEGRO = Y
 #===============================================
 #======= End of Modification Section ===========
 #===============================================
@@ -138,13 +140,22 @@ cflags = -c -O -I../include $(DLBFLG) -DSUPPRESS_GRAPHICS
 LFLAGS =
 
 else
+ALLEGFLAGS=-DALLEG_FX -I$(WALG)/
 
 # Debugging
+ifeq ($(ALLEGRO),Y)
+#cflags = -pg -c -I../include $(DLBFLG) -DUSE_TILES $(ALLEGFLAGS)
+else
 #cflags = -pg -c -I../include $(DLBFLG) -DUSE_TILES
+endif
 #LFLAGS = -pg
 
 #    Normal
+ifeq ($(ALLEGRO),Y)
+cflags = -c -O -I../include $(DLBFLG) -DUSE_TILES $(ALLEGFLAGS)
+else
 cflags = -c -O -I../include $(DLBFLG) -DUSE_TILES
+endif
 LFLAGS =
 endif
 
@@ -221,6 +232,7 @@ U  = $(UTIL)/
 #==========================================
 
 VGAOBJ      = $(O)vidvga.o
+ALLEGOBJ	= $(O)vidalleg.o $(O)allegdec.o $(O)allegfx.o $(O)alginit.o $(O)alleghud.o 
 
 MAKESRC	    = makedefs.c
 
@@ -260,7 +272,11 @@ PPMWRIT2     =
 
 else
 
+ifeq ($(ALLEGRO),Y)
+TILOBJ      = $(O)tile.o $(O)pctiles.o $(VGAOBJ) $(ALLEGOBJ)
+else
 TILOBJ      = $(O)tile.o $(O)pctiles.o $(VGAOBJ)
+endif
 
 TEXTIO      = $(O)tiletext.o $(O)tiletxt.o $(O)drawing.o $(O)decl.o $(O)monst.o \
 		$(O)objects.o $(O)stubvid.o
@@ -272,7 +288,11 @@ PLANAR_TIB  = $(DAT)/NetHack1.tib
 
 OVERVIEW_TIB = $(DAT)/NetHacko.tib
 
+ifeq ($(ALLEGRO),Y)
+TILEUTIL    = $(TILOBJ) $(U)tileidx.exe $(U)tile2bmp.exe $(U)tile2bin.exe $(U)til2bin2.exe $(PLANAR_TIB) $(OVERVIEW_TIB)
+else
 TILEUTIL    = $(TILOBJ) $(U)tile2bin.exe $(U)til2bin2.exe $(PLANAR_TIB) $(OVERVIEW_TIB)
+endif
 
 TILEFILES   = $(WSHR)/monsters.txt $(WSHR)/objects.txt $(WSHR)/other.txt
 
@@ -507,6 +527,8 @@ spotless: clean
 	$(subst /,\,if exist $(U)lev_comp.exe del $(U)lev_comp.exe)
 	$(subst /,\,if exist $(U)dgn_comp.exe del $(U)dgn_comp.exe)
 	$(subst /,\,if exist $(U)recover.exe del $(U)recover.exe)
+	$(subst /,\,if exist $(U)tile2bmp.exe del $(U)tile2bmp.exe)
+	$(subst /,\,if exist $(U)tileidx.exe del $(U)tileidx.exe)
 	$(subst /,\,if exist $(U)tilemap.exe del $(U)tilemap.exe)
 	$(subst /,\,if exist $(U)tile2bin.exe del $(U)tile2bin.exe)
 	$(subst /,\,if exist $(U)til2bin2.exe del $(U)til2bin2.exe)
@@ -521,6 +543,11 @@ spotless: clean
 	$(subst /,\,if exist $(SRC)/monstr.c del $(SRC)/monstr.c)
 	$(subst /,\,if exist $(SRC)/vis_tab.c del $(SRC)/vis_tab.c)
 	$(subst /,\,if exist $(SRC)/tile.c del $(SRC)/tile.c)
+	$(subst /,\,if exist $(SRC)/vidalleg.c del $(SRC)/vidalleg.c)
+	$(subst /,\,if exist $(SRC)/allegdec.c del $(SRC)/allegdec.c)
+	$(subst /,\,if exist $(SRC)/allegfx.c del $(SRC)/allegfx.c)
+	$(subst /,\,if exist $(SRC)/alginit.c del $(SRC)/alginit.c)
+	$(subst /,\,if exist $(SRC)/alleghud.c del $(SRC)/alleghud.c)
 	$(subst /,\,if exist $(DAT)/options del $(DAT)/options)
 	$(subst /,\,if exist $(DAT)/data del $(DAT)/data)
 	$(subst /,\,if exist $(DAT)/rumors del $(DAT)/rumors)
@@ -763,6 +790,12 @@ $(DAT)/NetHacko.tib: $(O)thintile.tag $(TILEFILES2) $(U)til2bin2.exe
 	@$(subst /,\,$(U)til2bin2.exe)
 	@$(subst /,\,chdir $(SRC))
 
+$(U)tile2bmp.exe: tile2bmp.o $(TEXTIO)
+	$(LINK) $(LFLAGS) -o$@ tile2bmp.o -lalleg $(TEXTIO)
+
+$(U)tileidx.exe: $(O)tileidx.o $(TEXTIO)
+	$(LINK) $(LFLAGS) -o$@ $(O)tileidx.o -lalleg $(TEXTIO)
+
 $(U)tile2bin.exe: $(O)tile2bin.o $(TEXTIO)
 	$(LINK) $(LFLAGS) -o$@ $(O)tile2bin.o $(TEXTIO)
 
@@ -796,6 +829,10 @@ $(O)tiletxt.o: $(CONFIG_H) $(TILE_H) $(WSHR)/tilemap.c
   
 $(O)tiletxt2.o: $(CONFIG_H) $(TILE_H) $(WSHR)/tilemap.c
 	$(CC) $(cflags) -I$(MSYS) -I$(WSHR) -DTILETEXT -DTILE_X=8 -o$@ $(WSHR)/tilemap.c
+
+$(O)tileidx.o:   $(WSHR)\tile2bmp.c
+	$(CC) $(cflags) -DINDEX -o$@ $(WSHR)\tile2bmp.c
+
 #
 # Optional GIF Utilities (for development)
 #
@@ -1256,5 +1293,25 @@ $(O)worn.o: worn.c $(HACK_H)
 $(O)write.o: write.c $(HACK_H)
 $(O)zap.o: zap.c $(HACK_H)
 
+$(O)vidalleg.o : $(U)tileidx.exe $(HACK_H)  $(MSYS)/pcvideo.h $(MSYS)/portio.h $(TILE_H) \
+	$(WALG)/vidalleg.c $(WALG)/anethack.h     
+	$(U)tileidx > nul
+
+	$(CC) $(cflags) -o$@ $(WALG)/vidalleg.c        
+
+$(O)allegfx.o : $(WALG)/allegfx.c 	$(WALG)/anethack.h
+	$(CC) $(cflags) -o$@ $(WALG)/allegfx.c
+
+$(O)allegdec.o : $(WALG)/anethack.h $(WALG)/allegdec.c
+	$(CC) $(cflags) -o$@ allegdec.c    
+
+$(O)alginit.o : $(HACK_H)  $(MSYS)/pcvideo.h $(MSYS)/portio.h $(WALG)/alginit.c \
+	$(WALG)/anethack.h
+	$(CC) $(cflags) -o$@ $(WALG)/alginit.c
+
+$(O)alleghud.o : $(HACK_H)  $(MSYS)/pcvideo.h $(MSYS)/portio.h $(WALG)/alleghud.c \
+	$(WALG)/anethack.h
+	$(CC) $(cflags) -o$@ $(WALG)/alleghud.c
+ 
 # end of file
 

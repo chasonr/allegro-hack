@@ -178,6 +178,14 @@ int expltype;
 	}
 
 	if (visible) {
+#ifdef ALLEG_FX
+                alleg_explode(x,y, adtyp);
+                if (any_shield)        /* simulate a shield effect */
+                        for (i=0; i<3; i++) for (j=0; j<3; j++) {
+                            if (explmask[i][j] == 1)
+                                shieldeff(i+x-1, j+y-1);
+                        }
+#else
 		/* Start the explosion */
 		for (i=0; i<3; i++) for (j=0; j<3; j++) {
 			if (explmask[i][j] == 2) continue;
@@ -217,6 +225,7 @@ int expltype;
 		}
 
 		tmp_at(DISP_END, 0); /* clear the explosion */
+#endif
 	} else {
 	    if (olet == MON_EXPLODE) {
 		str = "explosion";
@@ -371,6 +380,9 @@ int expltype;
 			       FALSE);
 	}
 
+#ifdef ALLEG_FX
+        cleanup_explosions();
+#endif
 	/* explosions are noisy */
 	i = dam * dam;
 	if (i < 50) i = 50;	/* in case random damage is very small */

@@ -1112,6 +1112,9 @@ boolean at_stairs, falling, portal;
 		getlev(fd, hackpid, new_ledger, FALSE);
 		(void) close(fd);
 	}
+#ifdef ALLEG_FX
+        nh_fade_out(portal);
+#endif
 	/* do this prior to level-change pline messages */
 	vision_reset();		/* clear old level's line-of-sight */
 	vision_full_recalc = 0;	/* don't let that reenable vision yet */
@@ -1266,6 +1269,9 @@ boolean at_stairs, falling, portal;
 	docrt();		/* does a full vision recalc */
 	flush_screen(-1);
 
+#ifdef ALLEG_FX
+        nh_fade_in(portal);
+#endif
 	/*
 	 *  Move all plines beyond the screen reset.
 	 */

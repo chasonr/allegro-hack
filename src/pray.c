@@ -1676,6 +1676,9 @@ doturn()
 				u.ugangr > 6 /* "Die, mortal!" */) {
 
 		pline("For some reason, %s seems to ignore you.", u_gname());
+#ifdef ALLEG_FX
+                fail_aura(u.ux,u.uy);
+#endif
 		aggravate();
 		exercise(A_WIS, FALSE);
 		return(0);
@@ -1683,10 +1686,16 @@ doturn()
 
 	if (Inhell) {
 	    pline("Since you are in Gehennom, %s won't help you.", u_gname());
+#ifdef ALLEG_FX
+                fail_aura(u.ux,u.uy);
+#endif
 	    aggravate();
 	    return(0);
 	}
 	pline("Calling upon %s, you chant an arcane formula.", u_gname());
+#ifdef ALLEG_FX
+                tech_aura(u.ux,u.uy);
+#endif
 	exercise(A_WIS, TRUE);
 
 	/* note: does not perform unturn_dead() on victims' inventories */
