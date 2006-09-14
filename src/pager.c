@@ -311,7 +311,7 @@ checkfile(inp, pm, user_typed_name, without_asking)
     int chk_skip;
     boolean found_in_file = FALSE, skipping_entry = FALSE;
 
-    fp = dlb_fopen(DATAFILE, "r");
+    fp = dlb_fopen(NHDATAFILE, "r");
     if (!fp) {
 	pline("Cannot open data file!");
 	return;

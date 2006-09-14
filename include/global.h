@@ -20,7 +20,7 @@
 #define DEBUGHELP     "wizhelp" /* file containing debug mode cmds */
 #define RUMORFILE     "rumors"	/* file with fortune cookies */
 #define ORACLEFILE    "oracles" /* file with oracular information */
-#define DATAFILE      "data"	/* file giving the meaning of symbols used */
+#define NHDATAFILE    "data"	/* file giving the meaning of symbols used */
 #define CMDHELPFILE   "cmdhelp" /* file telling what commands do */
 #define HISTORY       "history" /* file giving nethack's history */
 #define LICENSE       "license" /* file with license information */
