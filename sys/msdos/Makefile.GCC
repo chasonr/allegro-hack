@@ -273,7 +273,7 @@ PPMWRIT2     =
 else
 
 ifeq ($(ALLEGRO),Y)
-TILOBJ      = $(O)tile.o $(O)pctiles.o $(VGAOBJ) $(ALLEGOBJ)
+TILOBJ      = $(O)tile.o $(O)pctiles.o $(ALLEGOBJ)
 else
 TILOBJ      = $(O)tile.o $(O)pctiles.o $(VGAOBJ)
 endif
