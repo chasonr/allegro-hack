@@ -1303,7 +1303,7 @@ $(O)allegfx.o : $(WALG)/allegfx.c 	$(WALG)/anethack.h
 	$(CC) $(cflags) -o$@ $(WALG)/allegfx.c
 
 $(O)allegdec.o : $(WALG)/anethack.h $(WALG)/allegdec.c
-	$(CC) $(cflags) -o$@ allegdec.c    
+	$(CC) $(cflags) -o$@ $(WALG)/allegdec.c    
 
 $(O)alginit.o : $(HACK_H)  $(MSYS)/pcvideo.h $(MSYS)/portio.h $(WALG)/alginit.c \
 	$(WALG)/anethack.h
