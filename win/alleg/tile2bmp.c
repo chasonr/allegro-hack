@@ -140,6 +140,7 @@ char *argv[];
         time_t aclock;
         char *paletteptr;
         char cmd2[60];
+        char cmd3[80];
         char filename[60];
 
         if (argc != 1) {
@@ -153,7 +154,8 @@ char *argv[];
         newtime = localtime(&aclock);
 #ifdef INDEX
         sprintf(cmd2, "del index");
-        system(cmd2);
+        sprintf(cmd3,"cmd /C \"%s\"",cmd2);
+        system(cmd3);
 #endif
         tilecount = 0;
         paletteflag = 0;        
@@ -222,7 +224,8 @@ char *argv[];
                         tilecount);
                 break;
         }
-        system(cmd2);
+        sprintf(cmd3,"cmd /C \"%s\"",cmd2);
+        system(cmd3);
 #endif
 
                 (void) fclose_text_file();
@@ -236,10 +239,12 @@ char *argv[];
 #endif
 
         sprintf(cmd2, "move allegfx.h ..\\include");
-        system(cmd2);
+        sprintf(cmd3,"cmd /C \"%s\"",cmd2);
+        system(cmd3);
 #else
         sprintf(cmd2, "move *.bmp ..\\tiles");
-        system(cmd2);
+        sprintf(cmd3,"cmd /C \"%s\"",cmd2);
+        system(cmd3);
 #endif
                                 
         exit(EXIT_SUCCESS);
