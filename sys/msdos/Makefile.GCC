@@ -790,8 +790,8 @@ $(DAT)/NetHacko.tib: $(O)thintile.tag $(TILEFILES2) $(U)til2bin2.exe
 	@$(subst /,\,$(U)til2bin2.exe)
 	@$(subst /,\,chdir $(SRC))
 
-$(U)tile2bmp.exe: tile2bmp.o $(TEXTIO)
-	$(LINK) $(LFLAGS) -o$@ tile2bmp.o -lalleg $(TEXTIO)
+$(U)tile2bmp.exe: $(O)tile2bmp.o $(TEXTIO)
+	$(LINK) $(LFLAGS) -o$@ $(O)tile2bmp.o -lalleg $(TEXTIO)
 
 $(U)tileidx.exe: $(O)tileidx.o $(TEXTIO)
 	$(LINK) $(LFLAGS) -o$@ $(O)tileidx.o -lalleg $(TEXTIO)
@@ -830,8 +830,8 @@ $(O)tiletxt.o: $(CONFIG_H) $(TILE_H) $(WSHR)/tilemap.c
 $(O)tiletxt2.o: $(CONFIG_H) $(TILE_H) $(WSHR)/tilemap.c
 	$(CC) $(cflags) -I$(MSYS) -I$(WSHR) -DTILETEXT -DTILE_X=8 -o$@ $(WSHR)/tilemap.c
 
-$(O)tileidx.o:   $(WSHR)\tile2bmp.c
-	$(CC) $(cflags) -DINDEX -o$@ $(WSHR)\tile2bmp.c
+$(O)tileidx.o:   $(WALG)\tile2bmp.c
+	$(CC) $(cflags) -DINDEX -I$(WSHR) -I$(MSYS) -o$@ $(WALG)\tile2bmp.c
 
 #
 # Optional GIF Utilities (for development)
