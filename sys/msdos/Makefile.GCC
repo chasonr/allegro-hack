@@ -67,7 +67,7 @@ LIBRARIES = $(LIBS) $(TERMLIB)
 #
 # If you have yacc/lex or a work-alike set YACC_LEX to Y
 #
-YACC_LEX = Y
+YACC_LEX = N
 ifeq ($(YACC_LEX),Y)
 DO_YACC = YACC_ACT
 DO_LEX  = LEX_ACT
