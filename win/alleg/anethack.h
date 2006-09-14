@@ -33,7 +33,7 @@
 
 /* the datafile section of allegro.h conflicts with Nethack, but we do need 
    this one datafile function */
-BITMAP *load_bitmap(char *filename, RGB *pal);
+/* BITMAP *load_bitmap(char *filename, RGB *pal); */
 
 /* accessory functions */
 #include "alnames.h"
