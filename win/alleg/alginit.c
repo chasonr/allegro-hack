@@ -1,5 +1,5 @@
 #include "anethack.h"
-#include "loadfont.h"
+/* #include "loadfont.h" */
 
 uchar gammalut[] = { 
  0,   16,  22,  27,  32,  35,  39,  42,  45,  48,  50,  53,  55,  57,  59,  61,
@@ -252,7 +252,7 @@ void vga_Init(void)
                 error("could not initialize %dx%dx%d video mode.",
                         X_RES, Y_RES, COLORDEPTH);
 
-        font = load_font("anethack.fnt");
+        /* font = load_font("anethack.fnt"); */
 
         CO = co_num();
         LI = Y_RES/FONTY;
