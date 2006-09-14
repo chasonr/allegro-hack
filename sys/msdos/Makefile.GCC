@@ -60,7 +60,7 @@ LIBS = -lpc
 TERMLIB =
 #TERMLIB = -ltermc
 
-LIBRARIES = $(LIBS) $(TERMLIB)
+LIBRARIES = $(LIBS) $(TERMLIB) -lalleg
 
 #
 #  Yacc/Lex ... if you got 'em.
