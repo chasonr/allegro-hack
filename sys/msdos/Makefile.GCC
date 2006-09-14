@@ -136,7 +136,7 @@ TERMLIB =
 #cflags = -pg -c -I../include $(DLBFLG) -DSUPPRESS_GRAPHICS
 #LFLAGS = -pg
 
-cflags = -c -O -I../include $(DLBFLG) -DSUPPRESS_GRAPHICS
+cflags = -c -Wall -O -I../include $(DLBFLG) -DSUPPRESS_GRAPHICS
 LFLAGS =
 
 else
